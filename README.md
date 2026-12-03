@@ -3,7 +3,7 @@
 Single-screen "coming soon" page for Bonzi, built from the approved Figma design
 (desktop 1280×782, mobile 393×852).
 
-Live target: Cloudflare Pages → `bonzi-website.pages.dev`
+Live: <https://bonzi.pt> (Cloudflare Worker with static assets)
 
 ## Stack
 
@@ -75,7 +75,8 @@ centred. In the Figma file they sit ~1.3% left of centre (roughly 17px at
 ## Deploy (Cloudflare Workers, static assets)
 
 Repo: `github.com/mitchy53/Bonzi-Website`
-Live: `https://bonzi-website.mitchelliyobe.workers.dev`
+Live: `https://bonzi.pt` (canonical; `www.bonzi.pt` redirects here)
+Preview: `https://bonzi-website.mitchelliyobe.workers.dev`
 
 | Setting | Value |
 |---|---|
