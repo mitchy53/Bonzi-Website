@@ -70,7 +70,7 @@ centred. In the Figma file they sit ~1.3% left of centre (roughly 17px at
 - **Clock** — `src/components/LisbonClock.astro`, formatted with
   `Intl.DateTimeFormat` pinned to `Europe/Lisbon` and `hourCycle: "h23"`.
   Renders `--:--:--` server-side, then fills in on load so layout never shifts.
-  It carries a `CA` prefix prop to match the design; pass `prefix=""` to drop it.
+  Right-aligned, so the shorter string keeps the same right margin as the design.
 
 ## Deploy (Cloudflare Pages)
 
