@@ -72,9 +72,10 @@ centred. In the Figma file they sit ~1.3% left of centre (roughly 17px at
   Renders `--:--:--` server-side, then fills in on load so layout never shifts.
   Right-aligned, so the shorter string keeps the same right margin as the design.
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers, static assets)
 
 Repo: `github.com/mitchy53/Bonzi-Website`
+Live: `https://bonzi-website.mitchelliyobe.workers.dev`
 
 | Setting | Value |
 |---|---|
@@ -83,8 +84,9 @@ Repo: `github.com/mitchy53/Bonzi-Website`
 | Build output directory | `dist` |
 | Env var | `NODE_VERSION=24` |
 
-Pushes to `main` deploy to production; other branches get preview URLs.
-Custom domain attaches under Pages → Custom domains after the zone is active.
+Pushes to `main` deploy to production. Custom domain attaches under the Worker's
+**Settings → Domains & Routes → Add custom domain**, once the domain's DNS zone
+is active in the same Cloudflare account.
 
 ## Font licence
 
