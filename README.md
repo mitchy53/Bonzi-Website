@@ -1,43 +1,93 @@
-# Astro Starter Kit: Minimal
+# Bonzi — coming soon
+
+Single-screen "coming soon" page for Bonzi, built from the approved Figma design
+(desktop 1280×782, mobile 393×852).
+
+Live target: Cloudflare Pages → `bonzi-website.pages.dev`
+
+## Stack
+
+| | |
+|---|---|
+| Framework | Astro 7, `output: "static"` (no adapter needed) |
+| Styling | Tailwind v4 via `@tailwindcss/vite` |
+| Type | Overused Grotesk (variable, self-hosted, SIL OFL 1.1) |
+| Hosting | Cloudflare Pages |
+
+## Commands
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # → dist/
+npm run preview    # serve dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Astro's background dev server is preferred here:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npx astro dev --background
+npx astro dev status
+npx astro dev stop
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Structure
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+```
+public/fonts/          OverusedGrotesk-VF.woff2 + LICENSE.txt
+public/favicon.svg     Bonzi wordmark
+public/og.png          1200×630 social card
+src/layouts/Base.astro head, SEO, OG/Twitter, font preload
+src/pages/index.astro  the page: header, headline, footer
+src/components/BonziLogo.astro   inline SVG, currentColor
+src/components/LisbonClock.astro live Europe/Lisbon clock
+src/styles/global.css  @font-face + design tokens
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Design fidelity
 
-## 🧞 Commands
+Type sizes are derived from the font's measured cap-height ratio (0.66em) and
+advance widths, not eyeballed. Measured against the Figma exports the build
+matches within ~1px:
 
-All commands are run from the root of the project, from a terminal:
+- headline cap height 134.5px @1280 wide, 57px @393 wide
+- tracking −0.0375em, line-height 0.845
+- brand lime `#f0f880`, ink `#000`
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+The page scales the headline with `vw` between breakpoints and caps it at the
+design size, so 4K screens don't produce absurd type.
 
-## 👀 Want to learn more?
+Deliberate deviation: the headline and footer sentence are geometrically
+centred. In the Figma file they sit ~1.3% left of centre (roughly 17px at
+1280px), which reads as an export/optical nudge rather than intent.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Editing
+
+- **Copy** — `src/pages/index.astro`. Desktop shows `© BONZI` and the
+  `BOUTIQUE FILM / PRODUCTION COMPANY` block; mobile hides both, matching the
+  mobile design.
+- **Colours, fonts** — the `@theme` block in `src/styles/global.css`.
+- **Clock** — `src/components/LisbonClock.astro`, formatted with
+  `Intl.DateTimeFormat` pinned to `Europe/Lisbon` and `hourCycle: "h23"`.
+  Renders `--:--:--` server-side, then fills in on load so layout never shifts.
+  It carries a `CA` prefix prop to match the design; pass `prefix=""` to drop it.
+
+## Deploy (Cloudflare Pages)
+
+Repo: `github.com/mitchy53/Bonzi-Website`
+
+| Setting | Value |
+|---|---|
+| Framework preset | Astro |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Env var | `NODE_VERSION=24` |
+
+Pushes to `main` deploy to production; other branches get preview URLs.
+Custom domain attaches under Pages → Custom domains after the zone is active.
+
+## Font licence
+
+Overused Grotesk © 2023–2026 Bao Nguyen / RandomMaerks, SIL Open Font License
+1.1. Full text in `public/fonts/LICENSE.txt`. The licence permits commercial
+use and self-hosting; keep the licence file with the font.

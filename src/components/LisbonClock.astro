@@ -1,0 +1,62 @@
+---
+/**
+ * Lisbon clock.
+ * Renders a static placeholder server-side (so the layout never jumps),
+ * then a tiny script fills in live Europe/Lisbon time and ticks each second.
+ */
+interface Props {
+	/** optional label printed on the time line before the clock, e.g. "CA" */
+	prefix?: string;
+}
+
+const { prefix = "" } = Astro.props;
+---
+
+<div class="clock" data-clock aria-hidden="true">
+	<span class="clock__label">Lisbon</span>
+	<span class="clock__time" data-clock-time data-prefix={prefix}>--:--:--</span>
+</div>
+
+<script>
+	const el = document.querySelector<HTMLElement>("[data-clock-time]");
+	if (el) {
+		const prefix = el.dataset.prefix ? `${el.dataset.prefix} ` : "";
+		const fmt = new Intl.DateTimeFormat("en-GB", {
+			timeZone: "Europe/Lisbon",
+			hour: "2-digit",
+			minute: "2-digit",
+			second: "2-digit",
+			hourCycle: "h23",
+		});
+
+		const tick = () => {
+			el.textContent = prefix + fmt.format(new Date());
+		};
+
+		tick();
+		// stay aligned to the second boundary
+		setTimeout(() => {
+			tick();
+			setInterval(tick, 1000);
+		}, 1000 - (Date.now() % 1000));
+	}
+</script>
+
+<style>
+	.clock {
+		text-align: right;
+		font-size: var(--clock-size);
+		line-height: var(--clock-leading);
+		text-transform: uppercase;
+		letter-spacing: var(--clock-tracking, 0.02em);
+	}
+
+	.clock__label,
+	.clock__time {
+		display: block;
+	}
+
+	.clock__time {
+		font-variant-numeric: tabular-nums;
+	}
+</style>

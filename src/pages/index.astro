@@ -1,21 +1,190 @@
 ---
 import Base from "../layouts/Base.astro";
+import BonziLogo from "../components/BonziLogo.astro";
+import LisbonClock from "../components/LisbonClock.astro";
 ---
 
-<Base title="Bonzi — Coming soon" description="A new Bonzi site is on the way.">
-	<main class="grid min-h-dvh place-items-center px-6 py-16 text-center">
-		<div class="w-full max-w-xl">
-			<p class="text-xs font-medium uppercase tracking-[0.22em] text-muted">
-				Coming soon
-			</p>
+<Base
+	title="Bonzi — Coming soon"
+	description="A fresh Bonzi website experience is taking shape. Stay tuned."
+>
+	<div class="stage">
+		<header class="header">
+			<a class="logo" href="/" aria-label="Bonzi — home">
+				<BonziLogo />
+			</a>
 
-			<h1 class="mt-6 font-display text-4xl leading-[1.05] tracking-tight sm:text-6xl">
-				Something new is<br class="hidden sm:block" /> on the way.
-			</h1>
+			<LisbonClock prefix="CA" />
+		</header>
 
-			<p class="mx-auto mt-5 max-w-sm text-base leading-relaxed text-muted">
-				Placeholder page. This is replaced by the approved Figma design.
+		<h1 class="headline">
+			<span>Coming</span>
+			<span>Soon</span>
+		</h1>
+
+		<footer class="footer">
+			<p class="footer__copy">© Bonzi</p>
+			<p class="footer__note">
+				A fresh Bonzi website experience is taking shape. Stay tuned.
 			</p>
-		</div>
-	</main>
+			<p class="footer__studio">
+				Boutique film<br />production company
+			</p>
+		</footer>
+	</div>
 </Base>
+
+<style>
+	/* Mobile-first values derive from the 393x852 export;
+	   the desktop values from the 1280x782 export.
+	   Type sizes are solved from the font's measured cap-height
+	   ratio (0.66em) and advance widths, then capped so 4K screens
+	   stay sane. */
+	.stage {
+		--pad-x: 20px;
+		--pad-top: 22px;
+		--pad-bottom: 40.5px;
+
+		--logo-width: 124px;
+
+		--clock-size: 13.5px;
+		--clock-leading: 11.7px;
+		--clock-tracking: 0em;
+
+		--display-size: clamp(52px, 21.97vw, 140px);
+		--display-leading: 0.845;
+		--display-tracking: -0.0375em;
+		--headline-top: 31.37%;
+
+		--note-size: 17.1px;
+		--note-leading: 20px;
+		--note-max-width: 336px;
+
+		--meta-size: 13.7px;
+
+		position: relative;
+		min-height: 100dvh;
+		background-color: var(--color-lime);
+		color: var(--color-ink);
+		overflow: hidden;
+	}
+
+	.header {
+		position: absolute;
+		top: max(var(--pad-top), env(safe-area-inset-top));
+		left: max(var(--pad-x), env(safe-area-inset-left));
+		right: max(var(--pad-x), env(safe-area-inset-right));
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 16px;
+	}
+
+	.logo {
+		display: block;
+		color: inherit;
+		line-height: 0;
+	}
+
+	.logo :global(svg) {
+		display: block;
+		width: var(--logo-width);
+		height: auto;
+	}
+
+	.headline {
+		position: absolute;
+		top: var(--headline-top);
+		left: 0;
+		right: 0;
+		margin: 0;
+		text-align: center;
+		text-transform: uppercase;
+		font-weight: 900;
+		font-size: var(--display-size);
+		line-height: var(--display-leading);
+		letter-spacing: var(--display-tracking);
+	}
+
+	.headline span {
+		display: block;
+	}
+
+	.footer {
+		position: absolute;
+		bottom: max(var(--pad-bottom), env(safe-area-inset-bottom));
+		left: max(var(--pad-x), env(safe-area-inset-left));
+		right: max(var(--pad-x), env(safe-area-inset-right));
+		display: grid;
+		grid-template-columns: 1fr;
+		justify-items: center;
+		gap: 0;
+		margin: 0;
+	}
+
+	.footer__copy,
+	.footer__studio {
+		display: none;
+	}
+
+	.footer__note {
+		margin: 0;
+		max-width: var(--note-max-width);
+		text-align: center;
+		font-size: var(--note-size);
+		line-height: var(--note-leading);
+		font-weight: 400;
+		letter-spacing: 0;
+	}
+
+	/* ---------- desktop ---------- */
+	@media (min-width: 768px) {
+		.stage {
+			--pad-x: 32px;
+			--pad-top: 20px;
+			--pad-bottom: 22.5px;
+
+			--logo-width: 167px;
+
+			--clock-size: 15.75px;
+			--clock-leading: 15.75px;
+
+			--display-size: clamp(86px, 15.92vw, 203.8px);
+			--headline-top: 28.03%;
+
+			--note-size: 20.1px;
+			--note-leading: 1.2;
+			--note-max-width: none;
+		}
+
+		.footer {
+			grid-template-columns: 1fr auto 1fr;
+			align-items: end;
+			column-gap: 24px;
+		}
+
+		.footer__copy {
+			display: block;
+			margin: 0;
+			justify-self: start;
+			text-align: left;
+			text-transform: uppercase;
+			font-size: var(--meta-size);
+			font-weight: 500;
+			line-height: 1.06;
+			letter-spacing: 0;
+		}
+
+		.footer__studio {
+			display: block;
+			margin: 0;
+			justify-self: end;
+			text-align: right;
+			text-transform: uppercase;
+			font-size: var(--meta-size);
+			font-weight: 500;
+			line-height: 1.06;
+			letter-spacing: 0;
+		}
+	}
+</style>
